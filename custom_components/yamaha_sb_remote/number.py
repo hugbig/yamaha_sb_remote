@@ -31,7 +31,7 @@ class SoundbarSubwoofer(YamahaEntity, NumberEntity):
 
         def steps_from(frame: bytes) -> list[list[str]]:
             # Relative steps, counted from the level read in this same connection.
-            current = parse_status(frame).subwoofer
+            current = parse_status(frame, self.coordinator.profile).subwoofer
             if current is None:
                 raise HomeAssistantError("The current subwoofer level is unknown")
             command = ["subUp"] if target > current else ["subDown"]

@@ -22,15 +22,18 @@ One device with five entities:
 
 | Entity | Controls |
 |---|---|
-| Media player | Power, source (Bluetooth, TV, Optical, Analog), volume, mute, sound mode (Standard, Movie, Game) |
+| Media player | Power, source (Bluetooth, TV, Optical, Analog), volume, mute, sound mode (Standard, Movie or 3D Movie, Game, and Stereo on the SR-C30A) |
 | Switch *Clear Voice* | Clear Voice on/off |
 | Switch *Bass Extension* | Bass Extension on/off |
 | Number *Subwoofer* | Subwoofer level, from −4 to 4 |
 | Select *LED* | Front LED brightness: Bright, Dim, Off |
 
-## Tested soundbar
+## Tested soundbars
 
 - Yamaha **SR-C20A**
+- Yamaha **SR-C30A**: pick *SR-C30A* as the model. It adds a *Stereo* sound mode and uses a 0 to 50
+  volume scale. The C30A accepts one Bluetooth controller at a time: close the Yamaha app and
+  switch off Bluetooth on your phone while Home Assistant talks to it.
 
 Other Yamaha soundbars that work with the Sound Bar Remote app may work too. Please open an issue
 to report yours.
@@ -61,7 +64,9 @@ Assistant configuration, then restart Home Assistant.
 Go to **Settings → Devices & services → Add integration**, search for **yamaha_sb_remote** and fill
 in:
 
-- **Mac Adress**: the soundbar's Bluetooth MAC address, for example `AA:BB:CC:DD:EE:FF`;
+- **Mac Adress**: the soundbar's Bluetooth MAC address, for example `AA:BB:CC:DD:EE:FF`. The
+  soundbar may also be discovered automatically, with its address filled in;
+- **Model**: SR-C20A or SR-C30A;
 - **Name**: the device name in Home Assistant;
 - **Auto polling for update**: when on, the state is read every 30 seconds, so changes made with
   the Yamaha remote or app show up. When off, it is read at startup and after each command.

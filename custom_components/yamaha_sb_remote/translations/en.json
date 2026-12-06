@@ -6,6 +6,7 @@
             "user": {
                 "data": {
                     "mac_adress": "Mac Adress",
+                    "model": "Model",
                     "name" : "Name",
                     "polling_auto" : "Auto polling for update"
                 }

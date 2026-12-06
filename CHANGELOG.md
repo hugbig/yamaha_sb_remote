@@ -6,6 +6,21 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- **Yamaha SR-C30A support** through a new *Model* choice in the setup form (SR-C20A or SR-C30A).
+  The SR-C30A volume goes from 0 to 50 (the SR-C20A: 0 to 60), the program *Movie* is called
+  *3D Movie*, and there is a *Stereo* sound mode, read from the Stereo flag in the status frame.
+- The soundbar is discovered automatically when a Bluetooth adapter or proxy sees a device named
+  *YamahaAV*.
+- Setting the same MAC address twice is refused.
+
+### Fixed
+
+- Selecting the *Bluetooth* source or the *Standard* sound mode sent a status request instead of
+  the command.
+- Volume up, volume down and volume set can no longer go past the model's maximum.
+
 ## [1.2.0] - 2026-11-23
 
 ### Changed

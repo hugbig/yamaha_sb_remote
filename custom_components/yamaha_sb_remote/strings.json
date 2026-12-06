@@ -7,13 +7,14 @@
                 "description": "Set the configuration for your device",
                 "data": {
                     "mac_adress": "Mac Adress",
+                    "model": "Model",
                     "name" : "Name",
                     "polling_auto" : "Auto polling for update"
                 }
             }
         },
         "abort": {
-          "single_instance_allowed": "[%key:common::config_flow::abort::single_instance_allowed%]"
+          "already_configured": "[%key:common::config_flow::abort::already_configured_device%]"
         }
     }
 }
