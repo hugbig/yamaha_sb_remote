@@ -22,6 +22,7 @@ class SoundbarState:
     clear_voice: bool = False
     bass_ext: bool = False
     led: int = 0  # 0 Bright, 1 Dim, 2 Off
+    drop_sub_presses: int = 0  # subwoofer presses to ignore, like a soundbar that is too busy
 
 
 def frame(payload: bytes) -> bytes:
@@ -124,6 +125,8 @@ class FakeSoundbar:
                 state.power = code == 0x7E
             elif code in SOURCES:
                 state.source = SOURCES[code]
+            elif code in (0x4C, 0x4D) and state.drop_sub_presses:
+                state.drop_sub_presses -= 1
             elif code == 0x4C:
                 state.sub = min(state.sub + 4, 32)
             elif code == 0x4D:

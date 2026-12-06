@@ -20,6 +20,9 @@ All notable changes to this project are documented in this file. The format foll
 - Selecting the *Bluetooth* source or the *Standard* sound mode sent a status request instead of
   the command.
 - Volume up, volume down and volume set can no longer go past the model's maximum.
+- Setting the subwoofer level could stop one step short on an SR-C30A, which ignores a command that
+  comes right after another. Commands in one connection are now 150 ms apart, and the level is
+  read back and corrected, up to three times.
 
 ## [1.2.0] - 2026-11-23
 

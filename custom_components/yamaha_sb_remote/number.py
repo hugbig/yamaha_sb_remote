@@ -8,6 +8,9 @@ from .entity import YamahaEntity
 from .protocol import parse_status
 
 
+MAX_ATTEMPTS = 3
+
+
 class SoundbarSubwoofer(YamahaEntity, NumberEntity):
     """Subwoofer level, from -4 to 4."""
 
@@ -37,7 +40,11 @@ class SoundbarSubwoofer(YamahaEntity, NumberEntity):
             command = ["subUp"] if target > current else ["subDown"]
             return [command] * abs(target - current)
 
-        await self.coordinator.async_send_commands(steps_from)
+        # The soundbar can still miss a step: read the level back and send what is left.
+        for _ in range(MAX_ATTEMPTS):
+            await self.coordinator.async_send_commands(steps_from)
+            if self.coordinator.data.subwoofer == target:
+                return
 
 
 async def async_setup_entry(hass, entry, async_add_entities):

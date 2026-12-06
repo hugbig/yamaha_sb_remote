@@ -45,6 +45,7 @@ def fake_bar(monkeypatch) -> FakeSoundbar:
         ble_connect.bluetooth, "async_ble_device_from_address", ble_device_from_address
     )
     monkeypatch.setattr(ble_connect, "STATUS_TIMEOUT", 0.3)
+    monkeypatch.setattr(ble_connect, "COMMAND_GAP", 0)
     return bar
 
 
