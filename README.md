@@ -18,7 +18,7 @@ proxy. There is no cloud service.
 
 ## What it does
 
-One device with five entities:
+One device with six entities:
 
 | Entity | Controls |
 |---|---|
@@ -27,6 +27,7 @@ One device with five entities:
 | Switch *Bass Extension* | Bass Extension on/off |
 | Number *Subwoofer* | Subwoofer level, from −4 to 4 |
 | Select *LED* | Front LED brightness: Bright, Dim, Off |
+| Button *Refresh* | Reads the soundbar now (diagnostic) |
 
 ## Tested soundbars
 
@@ -68,10 +69,15 @@ in:
   soundbar may also be discovered automatically, with its address filled in;
 - **Model**: SR-C20A or SR-C30A;
 - **Name**: the device name in Home Assistant;
-- **Auto polling for update**: when on, the state is read every 30 seconds, so changes made with
-  the Yamaha remote or app show up. When off, it is read at startup and after each command.
+- **Auto polling for update**: when on, the state is read every *Update interval* seconds, so
+  changes made with the Yamaha remote or app show up. When off, it is read at startup, after each
+  command, and when you press the *Refresh* button;
+- **Update interval**: seconds between reads when auto polling is on, from 10 to 86400 (default 30).
+  Each read uses the soundbar's one Bluetooth connection for a few seconds, so a longer interval,
+  such as 3600 for once an hour, leaves it free for the Yamaha app. Change both settings later
+  with *Configure* on the integration page.
 
-All five entities share one Bluetooth connection per update. If the soundbar does not answer, the
+All entities share one Bluetooth connection per update. If the soundbar does not answer, the
 entities become unavailable and the integration tries again every 60 seconds.
 
 ## Troubleshooting

@@ -11,13 +11,12 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import CONF_MODEL
+from .const import CONF_MODEL, CONF_POLLING_AUTO, CONF_POLLING_INTERVAL, DEFAULT_POLLING_INTERVAL
 from .ble_connect import SoundbarNotFound, SoundbarTimeout, async_exchange
 from .protocol import DEFAULT_MODEL, PROFILES, SoundbarState, parse_status
 
 _LOGGER = logging.getLogger(__name__)
 
-POLL_INTERVAL = timedelta(seconds=30)
 RETRY_INTERVAL = timedelta(seconds=60)
 
 EXCHANGE_ERRORS = (SoundbarNotFound, SoundbarTimeout, BleakError, ValueError)
@@ -27,7 +26,13 @@ class YamahaSoundbarCoordinator(DataUpdateCoordinator[SoundbarState]):
     """Reads the soundbar state and sends commands, one connection at a time."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
-        self._base_interval = POLL_INTERVAL if entry.data["polling_auto"] else None
+        # Options, set after setup, win over the values from the setup form.
+        settings = {**entry.data, **entry.options}
+        self._base_interval = (
+            timedelta(seconds=settings.get(CONF_POLLING_INTERVAL, DEFAULT_POLLING_INTERVAL))
+            if settings[CONF_POLLING_AUTO]
+            else None
+        )
         super().__init__(
             hass,
             _LOGGER,

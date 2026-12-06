@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- **Update interval.** When *Auto polling* is on, the soundbar is read every *Update interval*
+  seconds (10 to 86400, default 30, as before). Both settings can be changed later from the
+  integration's *Configure* dialog, without removing the integration.
+- **Refresh button** (a diagnostic entity): reads the soundbar now. It also works while the
+  soundbar is unavailable, which makes it a one-tap retry.
+
 ## [1.3.0] - 2026-12-11
 
 ### Added

@@ -12,10 +12,10 @@ from tests.conftest import MAC, setup_integration
 
 REQUEST = bytes.fromhex("ccaa020305f6")
 
-SUFFIXES = {"mediaplayer", "clear_voice", "bass_ext", "subwoofer", "led"}
+SUFFIXES = {"mediaplayer", "clear_voice", "bass_ext", "subwoofer", "led", "refresh"}
 
 
-async def test_setup_creates_five_entities(hass, config_entry, fake_bar):
+async def test_setup_creates_all_entities(hass, config_entry, fake_bar):
     await setup_integration(hass, config_entry)
 
     assert config_entry.state is ConfigEntryState.LOADED
@@ -24,7 +24,7 @@ async def test_setup_creates_five_entities(hass, config_entry, fake_bar):
         for entry in er.async_entries_for_config_entry(er.async_get(hass), config_entry.entry_id)
     }
     assert unique_ids == {f"{config_entry.entry_id}_{suffix}" for suffix in SUFFIXES}
-    # One connection reads the state for all five entities.
+    # One connection reads the state for all entities.
     assert fake_bar.written == [REQUEST]
 
 
@@ -43,7 +43,7 @@ async def test_setup_when_bar_unreachable(hass, config_entry, fake_bar):
     await hass.async_block_till_done()
 
     assert config_entry.state is ConfigEntryState.LOADED
-    assert len(er.async_entries_for_config_entry(er.async_get(hass), config_entry.entry_id)) == 5
+    assert len(er.async_entries_for_config_entry(er.async_get(hass), config_entry.entry_id)) == 6
 
 
 async def test_unload_and_reload(hass, fake_bar):

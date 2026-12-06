@@ -55,6 +55,7 @@ ENTITIES = {
     "bass_ext": ("switch", "bass_ext"),
     "subwoofer": ("number", "subwoofer"),
     "led": ("select", "led"),
+    "refresh": ("button", "refresh"),
 }
 
 
