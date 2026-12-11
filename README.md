@@ -87,6 +87,11 @@ entities become unavailable and the integration tries again every 60 seconds.
 - **"No backend with an available connection slot that can reach address …"**: no Bluetooth
   adapter or proxy can connect to the soundbar. Move a proxy closer, check that it allows active
   connections, or free a connection slot.
+- **A command fails with "changed connection status" or a GATT error (for example 133)**: the
+  soundbar ended the Bluetooth link, usually because another controller (the Yamaha app, a phone or
+  a laptop) holds its single connection, or because it dropped the link right after a write. Close
+  the other controller and try again after a few seconds. Commands that were sent before the error
+  have taken effect.
 
 ## Development
 
