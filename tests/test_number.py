@@ -77,7 +77,8 @@ async def test_gives_up_after_three_attempts(hass, config_entry, fake_bar):
     entity_id = (await setup_integration(hass, config_entry))["subwoofer"]
     fake_bar.state.drop_sub_presses = 100  # the soundbar ignores every press
 
-    await set_value(hass, entity_id, 3)
+    with pytest.raises(HomeAssistantError, match="did not take the change"):
+        await set_value(hass, entity_id, 3)
 
     assert fake_bar.state.sub == 16
     assert fake_bar.written.count(SUB_UP) == 9  # 3 attempts of 3 presses

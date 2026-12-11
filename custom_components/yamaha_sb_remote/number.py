@@ -45,6 +45,10 @@ class SoundbarSubwoofer(YamahaEntity, NumberEntity):
             await self.coordinator.async_send_commands(steps_from)
             if self.coordinator.data.subwoofer == target:
                 return
+        raise HomeAssistantError(
+            f"The subwoofer is at {self.coordinator.data.subwoofer}, not {target}: "
+            f"the soundbar did not take the change after {MAX_ATTEMPTS} attempts"
+        )
 
 
 async def async_setup_entry(hass, entry, async_add_entities):

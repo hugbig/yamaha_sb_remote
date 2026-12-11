@@ -67,3 +67,12 @@ async def test_unload_and_reload(hass, fake_bar):
     assert await hass.config_entries.async_setup(config_entry.entry_id)
     await hass.async_block_till_done()
     assert config_entry.state is ConfigEntryState.LOADED
+
+
+async def test_setup_gives_an_old_entry_its_unique_id(hass, config_entry, fake_bar):
+    """Entries made before discovery existed have none, which would offer the bar again."""
+    assert config_entry.unique_id is None
+
+    await setup_integration(hass, config_entry)
+
+    assert config_entry.unique_id == MAC.upper()

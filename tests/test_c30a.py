@@ -1,8 +1,12 @@
 """SR-C30A model profile: 0-50 volume, Stereo flag, 3D Movie, Standard and Bluetooth commands."""
 
+import json
+from pathlib import Path
+
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.yamaha_sb_remote.media_player import SOUND_MODE_COMMANDS
 from custom_components.yamaha_sb_remote.protocol import PROFILES, parse_status
 from tests.conftest import DOMAIN, MAC, setup_integration
 
@@ -98,3 +102,17 @@ async def test_select_bluetooth_source(hass, bar):
     await call(hass, bar, "select_source", source="Optical")
     await call(hass, bar, "select_source", source="Bluetooth")
     assert bar.state.source == 0x05
+
+
+@pytest.mark.parametrize("model", PROFILES)
+def test_every_sound_mode_has_a_command(model):
+    """A mode the profile can report must be one the media player can select."""
+    assert set(PROFILES[model].sound_mode_list) <= set(SOUND_MODE_COMMANDS)
+
+
+def test_discovery_matches_the_soundbar_service_uuid():
+    """An SR-C30A advertises this service UUID (seen through an ESPHome proxy)."""
+    manifest = json.loads(
+        (Path(__file__).parents[1] / "custom_components/yamaha_sb_remote/manifest.json").read_text()
+    )
+    assert {"service_uuid": "945ca2b0-852c-4ab8-b654-354df41c2795"} in manifest["bluetooth"]

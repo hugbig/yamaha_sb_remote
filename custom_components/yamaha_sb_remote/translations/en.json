@@ -1,6 +1,6 @@
 {
     "config": {
-
+        "flow_title": "{name}",
         "step": {
 
             "user": {
@@ -11,6 +11,9 @@
                     "polling_auto" : "Auto polling for update"
                 }
             }
+        },
+        "abort": {
+            "already_configured": "Device is already configured"
         }
     }
 }

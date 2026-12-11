@@ -1,6 +1,6 @@
 {
     "config": {
-        "flow_title": "Yamaha SB Remote configuration",
+        "flow_title": "{name}",
         "step": {
             "user": {
                 "title": "Configuration",
