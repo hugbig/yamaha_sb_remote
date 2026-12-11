@@ -6,14 +6,17 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-11
+
 ### Added
 
 - **Yamaha SR-C30A support** through a new *Model* choice in the setup form (SR-C20A or SR-C30A).
   The SR-C30A volume goes from 0 to 50 (the SR-C20A: 0 to 60), the program *Movie* is called
   *3D Movie*, and there is a *Stereo* sound mode, read from the Stereo flag in the status frame.
+  Thanks @KL2001 (#9).
 - The soundbar is discovered automatically when a Bluetooth adapter or proxy sees a device that
-  advertises the soundbar's Bluetooth service (`945ca2b0-852c-4ab8-b654-354df41c2795`; an SR-C30A
-  advertises it under the name *YamahaAV*).
+  advertises the soundbar's Bluetooth service (`945ca2b0-852c-4ab8-b654-354df41c2795`). The SR-C20A
+  and the SR-C30A both advertise it, under the name *YamahaAV*.
 - Setting the same MAC address twice is refused. Entries made before discovery existed get their
   MAC address as unique ID when they load, so the soundbar is not offered a second time.
 
