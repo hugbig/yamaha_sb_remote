@@ -18,9 +18,11 @@ class SoundbarState:
     volume: int = 20
     sub: int = 16  # raw code, 0..32 in steps of 4; 16 is level 0
     style: int = 0x0A  # Standard
+    stereo: int = 1  # SR-C30A Stereo flag (byte p10); the SR-C20A ignores it
     clear_voice: bool = False
     bass_ext: bool = False
     led: int = 0  # 0 Bright, 1 Dim, 2 Off
+    drop_sub_presses: int = 0  # subwoofer presses to ignore, like a soundbar that is too busy
 
 
 def frame(payload: bytes) -> bytes:
@@ -44,7 +46,7 @@ def build_status_frame(state: SoundbarState) -> bytes:
             0x20,
             0x20,
             0x00,
-            0x01,
+            state.stereo,
             state.style,
             flags,
             state.led,
@@ -123,12 +125,17 @@ class FakeSoundbar:
                 state.power = code == 0x7E
             elif code in SOURCES:
                 state.source = SOURCES[code]
+            elif code in (0x4C, 0x4D) and state.drop_sub_presses:
+                state.drop_sub_presses -= 1
             elif code == 0x4C:
                 state.sub = min(state.sub + 4, 32)
             elif code == 0x4D:
                 state.sub = max(state.sub - 4, 0)
             elif code in STYLES:
                 state.style = STYLES[code]
+                state.stereo = 0
+            elif code == 0x50:
+                state.stereo = 1
             elif code in (0x6E, 0x6F):
                 state.bass_ext = code == 0x6E
         elif payload[:2] == b"\x40\x7e":
@@ -137,5 +144,6 @@ class FakeSoundbar:
                 state.muted = code == 0xA2
             elif code == 0xF1:
                 state.style = 0x0A
+                state.stereo = 0
             elif code in (0x80, 0x82):
                 state.clear_voice = code == 0x80

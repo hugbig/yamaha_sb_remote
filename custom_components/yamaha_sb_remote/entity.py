@@ -22,7 +22,7 @@ class YamahaEntity(CoordinatorEntity[YamahaSoundbarCoordinator]):
             identifiers={(DOMAIN, entry.entry_id)},
             name=entry.data[CONF_NAME],
             manufacturer=DEVICE_MANUFACTURER,
-            model=DOMAIN,
+            model=coordinator.profile.name,
         )
 
     async def _send(self, *commands: list) -> None:

@@ -8,6 +8,9 @@ from .entity import YamahaEntity
 from .protocol import parse_status
 
 
+MAX_ATTEMPTS = 3
+
+
 class SoundbarSubwoofer(YamahaEntity, NumberEntity):
     """Subwoofer level, from -4 to 4."""
 
@@ -31,13 +34,21 @@ class SoundbarSubwoofer(YamahaEntity, NumberEntity):
 
         def steps_from(frame: bytes) -> list[list[str]]:
             # Relative steps, counted from the level read in this same connection.
-            current = parse_status(frame).subwoofer
+            current = parse_status(frame, self.coordinator.profile).subwoofer
             if current is None:
                 raise HomeAssistantError("The current subwoofer level is unknown")
             command = ["subUp"] if target > current else ["subDown"]
             return [command] * abs(target - current)
 
-        await self.coordinator.async_send_commands(steps_from)
+        # The soundbar can still miss a step: read the level back and send what is left.
+        for _ in range(MAX_ATTEMPTS):
+            await self.coordinator.async_send_commands(steps_from)
+            if self.coordinator.data.subwoofer == target:
+                return
+        raise HomeAssistantError(
+            f"The subwoofer is at {self.coordinator.data.subwoofer}, not {target}: "
+            f"the soundbar did not take the change after {MAX_ATTEMPTS} attempts"
+        )
 
 
 async def async_setup_entry(hass, entry, async_add_entities):

@@ -12,6 +12,8 @@ _LOGGER = logging.getLogger(__name__)
 NOTIFY_UUID = "5cafe9de-e7b0-4e0b-8fb9-2da91a7ae3ed"
 WRITE_UUID = "0c50e7fa-594c-408b-ae0d-b53b884b7c08"
 STATUS_TIMEOUT = 5.0
+# The soundbar drops a command that follows another too quickly.
+COMMAND_GAP = 0.15
 
 
 class SoundbarNotFound(Exception):
@@ -60,8 +62,11 @@ async def async_exchange(hass, address: str, commands=()) -> bytes:
         if callable(commands):
             commands = commands(frame)
         if commands:
-            for command in commands:
+            for index, command in enumerate(commands):
+                if index:
+                    await asyncio.sleep(COMMAND_GAP)
                 await client.write_gatt_char(WRITE_UUID, create_command_code(command))
+            await asyncio.sleep(COMMAND_GAP)
             await client.write_gatt_char(WRITE_UUID, request)
             frame = await _wait_status(statuses)
         return frame

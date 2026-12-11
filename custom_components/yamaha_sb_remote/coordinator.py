@@ -11,8 +11,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
+from .const import CONF_MODEL
 from .ble_connect import SoundbarNotFound, SoundbarTimeout, async_exchange
-from .protocol import SoundbarState, parse_status
+from .protocol import DEFAULT_MODEL, PROFILES, SoundbarState, parse_status
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -36,11 +37,14 @@ class YamahaSoundbarCoordinator(DataUpdateCoordinator[SoundbarState]):
             always_update=False,
         )
         self.address = entry.data["mac_adress"]
+        self.profile = PROFILES[entry.data.get(CONF_MODEL, DEFAULT_MODEL)]
         self._lock = asyncio.Lock()
 
     async def _exchange(self, commands=()) -> SoundbarState:
         async with self._lock:
-            return parse_status(await async_exchange(self.hass, self.address, commands))
+            return parse_status(
+                await async_exchange(self.hass, self.address, commands), self.profile
+            )
 
     async def _async_update_data(self) -> SoundbarState:
         try:

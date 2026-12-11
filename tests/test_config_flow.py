@@ -5,7 +5,12 @@ from homeassistant.data_entry_flow import FlowResultType
 from custom_components.yamaha_sb_remote import DOMAIN
 from tests.conftest import MAC
 
-USER_INPUT = {"mac_adress": MAC, "name": "Yamaha SR-C20A", "polling_auto": False}
+USER_INPUT = {
+    "mac_adress": MAC,
+    "model": "SR-C20A",
+    "name": "Yamaha SR-C20A",
+    "polling_auto": False,
+}
 
 
 async def test_user_flow_creates_entry(hass):

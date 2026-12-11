@@ -61,3 +61,24 @@ async def test_set_value_unknown_level_raises(hass, config_entry, fake_bar):
     with pytest.raises(HomeAssistantError):
         await set_value(hass, entity_id, 1)
     assert SUB_UP not in fake_bar.written
+
+
+async def test_missed_step_is_sent_again(hass, config_entry, fake_bar):
+    entity_id = (await setup_integration(hass, config_entry))["subwoofer"]
+    fake_bar.state.drop_sub_presses = 1  # the soundbar ignores one of the three presses
+
+    await set_value(hass, entity_id, 3)
+
+    assert fake_bar.state.sub == 28
+    assert float(hass.states.get(entity_id).state) == 3
+
+
+async def test_gives_up_after_three_attempts(hass, config_entry, fake_bar):
+    entity_id = (await setup_integration(hass, config_entry))["subwoofer"]
+    fake_bar.state.drop_sub_presses = 100  # the soundbar ignores every press
+
+    with pytest.raises(HomeAssistantError, match="did not take the change"):
+        await set_value(hass, entity_id, 3)
+
+    assert fake_bar.state.sub == 16
+    assert fake_bar.written.count(SUB_UP) == 9  # 3 attempts of 3 presses

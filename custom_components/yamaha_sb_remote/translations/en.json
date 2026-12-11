@@ -1,15 +1,19 @@
 {
     "config": {
-
+        "flow_title": "{name}",
         "step": {
 
             "user": {
                 "data": {
                     "mac_adress": "Mac Adress",
+                    "model": "Model",
                     "name" : "Name",
                     "polling_auto" : "Auto polling for update"
                 }
             }
+        },
+        "abort": {
+            "already_configured": "Device is already configured"
         }
     }
 }
