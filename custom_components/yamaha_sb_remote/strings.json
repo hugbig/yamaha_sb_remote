@@ -21,7 +21,7 @@
     "options": {
         "step": {
             "init": {
-                "title": "Polling",
+                "title": "Settings",
                 "description": "The soundbar model, and how often Home Assistant reads the soundbar. Each read uses its one Bluetooth connection for a few seconds.",
                 "data": {
                     "model": "Model",

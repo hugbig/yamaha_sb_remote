@@ -91,7 +91,7 @@ entities become unavailable and the integration tries again every 60 seconds.
   soundbar ended the Bluetooth link, usually because another controller (the Yamaha app, a phone or
   a laptop) holds its single connection, or because it dropped the link right after a write. Close
   the other controller and try again after a few seconds. Commands that were sent before the error
-  have taken effect.
+  may have taken effect.
 
 ## Development
 
