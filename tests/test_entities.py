@@ -17,6 +17,7 @@ async def test_entity_names(hass, config_entry, fake_bar):
         "bass_ext": "switch.yamaha_sr_c20a_bass_extension",
         "subwoofer": "number.yamaha_sr_c20a_subwoofer",
         "led": "select.yamaha_sr_c20a_led",
+        "refresh": "button.yamaha_sr_c20a_refresh",
     }
     assert hass.states.get(ids["media_player"]).name == "Yamaha SR-C20A"
     assert hass.states.get(ids["clear_voice"]).name == "Yamaha SR-C20A Clear Voice"

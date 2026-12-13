@@ -65,3 +65,24 @@ async def test_two_failures_make_entities_unavailable_then_recover(hass, config_
 
     assert hass.states.get(ids["media_player"]).state != STATE_UNAVAILABLE
     assert coordinator.update_interval is None
+
+
+async def test_custom_polling_interval(hass, fake_bar):
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Yamaha SR-C20A",
+        data={
+            "mac_adress": MAC,
+            "name": "Yamaha SR-C20A",
+            "polling_auto": True,
+            "polling_interval": 3600,
+        },
+    )
+    await setup_integration(hass, entry)
+    before = len(fake_bar.written)
+
+    await advance(hass, 120)
+    assert len(fake_bar.written) == before  # not yet: the interval is an hour
+
+    await advance(hass, 3601)
+    assert len(fake_bar.written) == before + 1
