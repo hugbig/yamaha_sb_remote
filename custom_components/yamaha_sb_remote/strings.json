@@ -22,8 +22,9 @@
         "step": {
             "init": {
                 "title": "Polling",
-                "description": "How often Home Assistant reads the soundbar. Each read uses its one Bluetooth connection for a few seconds.",
+                "description": "The soundbar model, and how often Home Assistant reads the soundbar. Each read uses its one Bluetooth connection for a few seconds.",
                 "data": {
+                    "model": "Model",
                     "polling_auto": "Auto polling for update",
                     "polling_interval": "Update interval in seconds (10 to 86400)"
                 }

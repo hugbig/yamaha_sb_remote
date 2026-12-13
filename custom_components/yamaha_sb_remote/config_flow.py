@@ -39,7 +39,7 @@ class ConfigFlow(ConfigFlow, domain=SOUNDBAR_DOMAIN):
     @staticmethod
     @callback
     def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
-        """Let the user change how often the soundbar is read."""
+        """Let the user change the model and how often the soundbar is read."""
         return YamahaOptionsFlow()
 
     def __init__(self) -> None:
@@ -77,7 +77,7 @@ class ConfigFlow(ConfigFlow, domain=SOUNDBAR_DOMAIN):
 
 
 class YamahaOptionsFlow(OptionsFlow):
-    """Change the polling options of an existing soundbar."""
+    """Change the model and the polling options of an existing soundbar."""
 
     async def async_step_init(self, user_input: dict | None = None) -> FlowResult:
         if user_input is not None:
@@ -86,9 +86,14 @@ class YamahaOptionsFlow(OptionsFlow):
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(
-                _polling_schema(
-                    current.get(CONF_POLLING_AUTO, False),
-                    current.get(CONF_POLLING_INTERVAL, DEFAULT_POLLING_INTERVAL),
-                )
+                {
+                    vol.Required(CONF_MODEL, default=current.get(CONF_MODEL, DEFAULT_MODEL)): vol.In(
+                        list(PROFILES)
+                    ),
+                    **_polling_schema(
+                        current.get(CONF_POLLING_AUTO, False),
+                        current.get(CONF_POLLING_INTERVAL, DEFAULT_POLLING_INTERVAL),
+                    ),
+                }
             ),
         )

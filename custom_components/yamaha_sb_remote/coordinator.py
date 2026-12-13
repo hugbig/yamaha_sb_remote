@@ -42,7 +42,7 @@ class YamahaSoundbarCoordinator(DataUpdateCoordinator[SoundbarState]):
             always_update=False,
         )
         self.address = entry.data["mac_adress"]
-        self.profile = PROFILES[entry.data.get(CONF_MODEL, DEFAULT_MODEL)]
+        self.profile = PROFILES[settings.get(CONF_MODEL, DEFAULT_MODEL)]
         self._lock = asyncio.Lock()
 
     async def _exchange(self, commands=()) -> SoundbarState:

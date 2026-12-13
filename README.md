@@ -74,8 +74,8 @@ in:
   command, and when you press the *Refresh* button;
 - **Update interval**: seconds between reads when auto polling is on, from 10 to 86400 (default 30).
   Each read uses the soundbar's one Bluetooth connection for a few seconds, so a longer interval,
-  such as 3600 for once an hour, leaves it free for the Yamaha app. Change both settings later
-  with *Configure* on the integration page.
+  such as 3600 for once an hour, leaves it free for the Yamaha app. Change both settings, and
+  the *Model*, later with *Configure* on the integration page.
 
 All entities share one Bluetooth connection per update. If the soundbar does not answer, the
 entities become unavailable and the integration tries again every 60 seconds.
