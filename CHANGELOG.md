@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-13
+
 ### Added
 
 - **Update interval.** When *Auto polling* is on, the soundbar is read every *Update interval*
@@ -14,7 +16,7 @@ All notable changes to this project are documented in this file. The format foll
 - **Change the model later.** *Configure* on the integration page now also has the *Model* choice
   (SR-C20A or SR-C30A), so the model can be corrected without removing the integration.
 - **Refresh button** (a diagnostic entity): reads the soundbar now. It also works while the
-  soundbar is unavailable, which makes it a one-tap retry.
+  soundbar is unavailable, which makes it a one-tap retry. Thanks @KL2001 (#11).
 
 ## [1.3.0] - 2026-12-11
 
